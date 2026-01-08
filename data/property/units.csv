@@ -1,0 +1,51 @@
+unit_id,property_name,unit_number,unit_type,square_feet,city,state,zip_code,acquisition_date,is_active
+UNIT-0001,Spruce Street Apartments,182,studio,512,San Diego,CA,88385,2024-10-19,True
+UNIT-0002,Birch Street Apartments,126,1bed,728,Portland,OR,21970,2023-09-28,True
+UNIT-0003,Oak Street Apartments,690,1bed,737,Phoenix,AZ,15273,2024-01-16,True
+UNIT-0004,Spruce Street Apartments,285,1bed,742,Portland,OR,86720,2022-07-31,True
+UNIT-0005,Spruce Street Apartments,193,2bed,1396,Phoenix,AZ,71605,2023-01-27,True
+UNIT-0006,Birch Street Apartments,786,studio,482,Portland,OR,23710,2024-02-14,True
+UNIT-0007,Willow Street Apartments,607,studio,577,Denver,CO,47777,2021-04-23,True
+UNIT-0008,Oak Street Apartments,190,2bed,1132,Portland,OR,51224,2023-08-11,True
+UNIT-0009,Maple Street Apartments,985,1bed,806,Denver,CO,77449,2025-01-06,True
+UNIT-0010,Spruce Street Apartments,155,studio,505,Phoenix,AZ,34586,2022-02-12,True
+UNIT-0011,Spruce Street Apartments,878,1bed,826,Denver,CO,16764,2023-11-19,True
+UNIT-0012,Pine Street Apartments,394,2bed,1374,Denver,CO,67424,2021-02-08,True
+UNIT-0013,Maple Street Apartments,745,1bed,614,Portland,OR,89806,2023-09-06,True
+UNIT-0014,Pine Street Apartments,664,2bed,1059,Phoenix,AZ,11792,2021-12-04,True
+UNIT-0015,Maple Street Apartments,961,studio,457,Portland,OR,24871,2022-06-08,True
+UNIT-0016,Pine Street Apartments,833,studio,527,Austin,TX,48254,2022-03-03,True
+UNIT-0017,Cedar Street Apartments,954,1bed,812,Phoenix,AZ,73242,2022-05-17,True
+UNIT-0018,Spruce Street Apartments,248,1bed,882,Seattle,WA,60277,2023-12-15,True
+UNIT-0019,Pine Street Apartments,171,2bed,1342,San Diego,CA,46208,2022-09-12,True
+UNIT-0020,Cedar Street Apartments,102,2bed,1320,Denver,CO,47072,2023-05-08,True
+UNIT-0021,Spruce Street Apartments,557,3bed,1352,San Diego,CA,80592,2022-04-23,True
+UNIT-0022,Birch Street Apartments,881,1bed,882,Denver,CO,81228,2022-11-28,True
+UNIT-0023,Birch Street Apartments,814,1bed,696,Portland,OR,41300,2021-10-25,True
+UNIT-0024,Elm Street Apartments,894,2bed,1338,Portland,OR,63841,2024-10-11,True
+UNIT-0025,Spruce Street Apartments,495,1bed,795,Denver,CO,96991,2021-05-14,True
+UNIT-0026,Spruce Street Apartments,229,1bed,618,Seattle,WA,75836,2021-09-18,True
+UNIT-0027,Maple Street Apartments,202,studio,512,Denver,CO,78937,2022-06-18,True
+UNIT-0028,Pine Street Apartments,991,studio,504,Austin,TX,95823,2024-02-27,True
+UNIT-0029,Spruce Street Apartments,371,3bed,2000,Austin,TX,54375,2021-07-12,True
+UNIT-0030,Willow Street Apartments,182,2bed,1232,Phoenix,AZ,53065,2021-03-29,True
+UNIT-0031,Willow Street Apartments,424,2bed,1388,San Diego,CA,92155,2022-04-15,True
+UNIT-0032,Oak Street Apartments,340,1bed,635,San Diego,CA,92727,2021-03-09,True
+UNIT-0033,Elm Street Apartments,192,studio,591,Denver,CO,66881,2024-06-21,True
+UNIT-0034,Maple Street Apartments,270,studio,513,Phoenix,AZ,49251,2024-11-10,True
+UNIT-0035,Birch Street Apartments,400,1bed,628,Austin,TX,56984,2022-12-03,True
+UNIT-0036,Pine Street Apartments,643,1bed,725,Portland,OR,64008,2021-11-06,True
+UNIT-0037,Pine Street Apartments,279,2bed,987,Phoenix,AZ,20350,2021-08-09,True
+UNIT-0038,Elm Street Apartments,697,2bed,1154,Portland,OR,28758,2023-09-21,True
+UNIT-0039,Cedar Street Apartments,361,1bed,835,Portland,OR,97404,2024-12-20,True
+UNIT-0040,Cedar Street Apartments,659,3bed,1893,Portland,OR,30706,2024-08-10,True
+UNIT-0041,Birch Street Apartments,406,2bed,1200,Portland,OR,93746,2022-08-24,True
+UNIT-0042,Cedar Street Apartments,965,2bed,1133,Phoenix,AZ,49599,2023-11-28,True
+UNIT-0043,Spruce Street Apartments,342,2bed,954,Portland,OR,59986,2021-10-25,True
+UNIT-0044,Cedar Street Apartments,122,1bed,751,Denver,CO,96275,2022-10-21,True
+UNIT-0045,Oak Street Apartments,985,1bed,889,Denver,CO,99889,2024-09-30,True
+UNIT-0046,Spruce Street Apartments,894,1bed,746,San Diego,CA,40162,2021-08-14,True
+UNIT-0047,Elm Street Apartments,294,2bed,1225,Denver,CO,91381,2023-08-14,True
+UNIT-0048,Pine Street Apartments,199,studio,560,Phoenix,AZ,92242,2021-05-26,True
+UNIT-0049,Cedar Street Apartments,134,studio,512,Austin,TX,85965,2022-12-23,True
+UNIT-0050,Pine Street Apartments,402,studio,423,Phoenix,AZ,52823,2022-09-11,True
