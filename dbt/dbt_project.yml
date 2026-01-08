@@ -1,0 +1,114 @@
+name: 'analytics_warehouse'
+version: '1.0.0'
+config-version: 2
+
+# Project profile (connection settings)
+profile: 'analytics_warehouse'
+
+# Directories
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Model configuration
+models:
+  analytics_warehouse:
+    # Staging layer: cleaned and standardized source data
+    staging:
+      +materialized: incremental
+      +on_schema_change: fail
+      +schema: staging
+      +tags: ["staging", "silver"]
+
+      crm:
+        +tags: ["crm"]
+      property:
+        +tags: ["property"]
+      marketing:
+        +tags: ["marketing"]
+      finance:
+        +tags: ["finance"]
+
+    # Intermediate layer: reusable transformations
+    intermediate:
+      +materialized: view
+      +schema: staging
+      +tags: ["intermediate"]
+
+    # Marts layer: business-ready analytics models
+    marts:
+      +materialized: table
+      +schema: marts
+      +tags: ["marts", "gold"]
+
+      core:
+        +tags: ["dimensions"]
+        # Dimension tables should use table materialization
+        dim_date:
+          +materialized: table
+        dim_property:
+          +materialized: table
+        dim_customer:
+          +materialized: table
+        dim_campaign:
+          +materialized: table
+
+      finance:
+        +tags: ["finance"]
+        fact_revenue:
+          +materialized: incremental
+          +unique_key: revenue_id
+
+      operations:
+        +tags: ["operations"]
+        fact_occupancy:
+          +materialized: incremental
+          +unique_key: occupancy_id
+
+      marketing:
+        +tags: ["marketing"]
+        fact_marketing_spend:
+          +materialized: incremental
+          +unique_key: ad_id
+
+      sales:
+        +tags: ["sales"]
+        fact_sales_pipeline:
+          +materialized: incremental
+          +unique_key: deal_id
+
+# Snapshot configuration
+snapshots:
+  analytics_warehouse:
+    +target_schema: snapshots
+    +strategy: timestamp
+    +unique_key: id
+    +updated_at: updated_at
+
+# Seeds configuration
+seeds:
+  analytics_warehouse:
+    +schema: staging
+    +tags: ["seed"]
+
+# Testing
+tests:
+  analytics_warehouse:
+    +severity: error
+
+# Variables
+vars:
+  # Date range for initial loads
+  start_date: '2020-01-01'
+  end_date: '2030-12-31'
+
+  # Surrogate key generation
+  surrogate_key_treat_nulls_as_empty_strings: true

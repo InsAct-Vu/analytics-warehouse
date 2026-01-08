@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: stg_crm__leads
+    description: Cleaned and standardized CRM leads
+    columns:
+      - name: lead_id
+        description: Unique lead identifier
+        tests:
+          - unique
+          - not_null
+
+      - name: email
+        description: Standardized email (lowercase, trimmed)
+        tests:
+          - not_null
+
+      - name: full_name
+        description: Concatenated first and last name
+
+      - name: phone_normalized
+        description: Phone number with only digits
+
+      - name: is_qualified
+        description: Boolean flag for qualified leads
+        tests:
+          - not_null
+
+      - name: updated_at
+        description: Last update timestamp
+        tests:
+          - not_null
+
+  - name: stg_crm__deals
+    description: Cleaned and standardized CRM deals with calculated metrics
+    columns:
+      - name: deal_id
+        description: Unique deal identifier
+        tests:
+          - unique
+          - not_null
+
+      - name: lead_id
+        description: Associated lead
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_crm__leads')
+              field: lead_id
+
+      - name: weighted_value
+        description: Deal value multiplied by probability
+        tests:
+          - not_null
+
+      - name: is_won
+        description: Boolean flag for closed won deals
+        tests:
+          - not_null
+
+      - name: deal_age_days
+        description: Number of days since deal creation

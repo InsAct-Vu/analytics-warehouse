@@ -1,0 +1,88 @@
+version: 2
+
+sources:
+  - name: property
+    description: Property operations system data (units, occupancy, revenue)
+    schema: raw
+    database: analytics_warehouse
+
+    freshness:
+      warn_after: {count: 24, period: hour}
+      error_after: {count: 48, period: hour}
+
+    loaded_at_field: _loaded_at
+
+    tables:
+      - name: raw_property_units
+        description: Property unit master data
+        columns:
+          - name: unit_id
+            description: Unique unit identifier
+            tests:
+              - unique
+              - not_null
+
+          - name: property_name
+            description: Name of the property
+            tests:
+              - not_null
+
+          - name: unit_type
+            description: Type of unit (studio, 1bed, 2bed, 3bed)
+            tests:
+              - accepted_values:
+                  values: ['studio', '1bed', '2bed', '3bed']
+
+          - name: square_feet
+            description: Unit size in square feet
+            tests:
+              - not_null
+
+      - name: raw_property_occupancy
+        description: Daily occupancy records
+        columns:
+          - name: occupancy_id
+            description: Unique occupancy record identifier
+            tests:
+              - unique
+              - not_null
+
+          - name: unit_id
+            description: Associated unit
+            tests:
+              - not_null
+
+          - name: date
+            description: Occupancy date
+            tests:
+              - not_null
+
+          - name: is_occupied
+            description: Whether unit was occupied on this date
+            tests:
+              - not_null
+
+      - name: raw_property_revenue
+        description: Revenue transactions from property operations
+        columns:
+          - name: revenue_id
+            description: Unique revenue transaction identifier
+            tests:
+              - unique
+              - not_null
+
+          - name: unit_id
+            description: Associated unit
+            tests:
+              - not_null
+
+          - name: amount
+            description: Revenue amount
+            tests:
+              - not_null
+
+          - name: revenue_type
+            description: Type of revenue
+            tests:
+              - accepted_values:
+                  values: ['rent', 'late_fee', 'maintenance', 'other']

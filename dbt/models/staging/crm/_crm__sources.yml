@@ -1,0 +1,86 @@
+version: 2
+
+sources:
+  - name: crm
+    description: CRM system source data (leads, deals, pipeline)
+    schema: raw
+    database: analytics_warehouse
+
+    # Data freshness checks
+    freshness:
+      warn_after: {count: 24, period: hour}
+      error_after: {count: 48, period: hour}
+
+    loaded_at_field: _loaded_at
+
+    tables:
+      - name: raw_crm_leads
+        description: Raw CRM leads - prospect contact information
+        columns:
+          - name: lead_id
+            description: Unique lead identifier (primary key)
+            tests:
+              - unique
+              - not_null
+
+          - name: email
+            description: Lead email address
+            tests:
+              - not_null
+
+          - name: lead_status
+            description: Current status of the lead
+            tests:
+              - accepted_values:
+                  values: ['new', 'contacted', 'qualified', 'unqualified']
+
+          - name: created_at
+            description: Timestamp when lead was created
+            tests:
+              - not_null
+
+          - name: updated_at
+            description: Timestamp when lead was last updated
+            tests:
+              - not_null
+
+      - name: raw_crm_deals
+        description: Raw CRM deals - sales opportunities
+        columns:
+          - name: deal_id
+            description: Unique deal identifier (primary key)
+            tests:
+              - unique
+              - not_null
+
+          - name: lead_id
+            description: Associated lead ID
+            tests:
+              - not_null
+
+          - name: deal_value
+            description: Monetary value of the deal
+            tests:
+              - not_null
+
+          - name: stage
+            description: Current pipeline stage
+            tests:
+              - accepted_values:
+                  values:
+                    - 'prospecting'
+                    - 'qualification'
+                    - 'proposal'
+                    - 'negotiation'
+                    - 'closed_won'
+                    - 'closed_lost'
+
+          - name: created_at
+            description: Timestamp when deal was created
+            tests:
+              - not_null
+
+          - name: updated_at
+            description: Timestamp when deal was last updated
+            tests:
+              - not_null
